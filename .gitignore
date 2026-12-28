@@ -1,0 +1,19 @@
+# Environment files
+.env
+
+# Backend
+backend/target/
+backend/.mvn/
+*.jar
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
