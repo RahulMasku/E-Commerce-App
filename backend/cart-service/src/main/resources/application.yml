@@ -1,0 +1,47 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: cart-service
+  threads:
+    virtual:
+      enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      password: ${REDIS_PASSWORD:change_me_redis}
+      timeout: 2s
+
+app:
+  cart:
+    ttl-seconds: ${CART_TTL_SECONDS:604800}
+  clients:
+    product-catalog-url: ${PRODUCT_CATALOG_URL:http://product-catalog-service:8083}
+  security:
+    internal-service-secret: ${INTERNAL_SERVICE_SECRET:dev-internal-secret}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.ecommerce: ${LOG_LEVEL_APP:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [${spring.application.name}] [%thread] [cid=%X{correlationId:-none}] %logger{36} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

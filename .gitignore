@@ -1,19 +1,27 @@
-# Environment files
-.env
-
-# Backend
-backend/target/
-backend/.mvn/
+# Compiled class / build artifacts
+target/
+!.mvn/wrapper/maven-wrapper.jar
 *.jar
-*.log
+*.war
+*.ear
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
 
-# IDE & OS
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
 .idea/
-.vscode/
 *.iml
+.vscode/
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log

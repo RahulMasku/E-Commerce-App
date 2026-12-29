@@ -1,0 +1,64 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  threads:
+    virtual:
+      enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      password: ${REDIS_PASSWORD:change_me_redis}
+      timeout: 2s
+  http:
+    client:
+      connect-timeout: 2s
+      read-timeout: 10s
+
+app:
+  gateway:
+    cors:
+      allowed-origins: ${FRONTEND_ORIGIN:http://localhost:3000}
+    jwt:
+      issuer: ${JWT_ISSUER:ecommerce-auth-service}
+      jwks-uri: ${AUTH_JWKS_URI:http://auth-service:8081/.well-known/jwks.json}
+      jwks-cache-seconds: 300
+    rate-limit:
+      enabled: ${RATE_LIMIT_ENABLED:true}
+      requests-per-minute: ${RATE_LIMIT_RPM:120}
+    routes:
+      auth-url: ${AUTH_SERVICE_URL:http://auth-service:8081}
+      customer-url: ${CUSTOMER_SERVICE_URL:http://customer-service:8082}
+      product-url: ${PRODUCT_SERVICE_URL:http://product-catalog-service:8083}
+      inventory-url: ${INVENTORY_SERVICE_URL:http://inventory-service:8084}
+      cart-url: ${CART_SERVICE_URL:http://cart-service:8085}
+      order-url: ${ORDER_SERVICE_URL:http://order-service:8086}
+      notification-url: ${NOTIFICATION_SERVICE_URL:http://notification-service:8087}
+      delivery-url: ${DELIVERY_SERVICE_URL:http://delivery-service:8088}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.ecommerce: ${LOG_LEVEL_APP:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [${spring.application.name}] [%thread] [cid=%X{correlationId:-none}] %logger{36} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
